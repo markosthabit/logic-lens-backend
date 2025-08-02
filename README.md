@@ -1,98 +1,215 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🧠 Logic Lens: Logical Fallacy Detector
+> **Part of the Logic Lens project** - An AI-powered logical fallacy detector
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+> **Illuminating the Path to Clearer Thinking**
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+<!-- ![Logic Lens Banner](app-banner.png)  -->
 
-## Description
+**Logic Lens** is an AI-powered tool that helps you detect logical fallacies in arguments. By analyzing sentences or paragraphs, it identifies common reasoning errors and explains how they undermine the argument. This project was built to empower critical thinking and promote more productive discussions.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🌟 Project Overview
 
-## Project setup
+Logic Lens was developed through a unique **human-AI collaboration** between myself and DeepSeek-R1. The goal was to create a practical application demonstrating Retrieval-Augmented Generation (RAG) while addressing a real-world need: helping people recognize flawed reasoning in daily communications.
 
+**Core Purpose**: 
+> "To help people think better, and not be tricked or fooled by those using logical fallacies."
+
+<!-- **Project Logo**:  
+<div align="center"> 
+  <img src="https://via.placeholder.com/150/6366f1/ffffff?text=🧠" alt="Logic Lens Logo" width="100">
+  <h3>Logic Lens</h3>
+</div> -->
+
+## 🛠 Tech Stack
+
+### Backend
+- **Framework**: NestJS
+- **Vector Database**: Qdrant (Docker)
+- **AI Services**: OpenAI API (Embeddings and GPT-4o-mini)
+- **Validation**: class-validator, class-transformer
+
+### Frontend
+- **Framework**: React with TypeScript
+- **Styling**: Tailwind CSS v4 + DaisyUI
+- **Build Tool**: Vite
+- **Icons**: React Icons
+- **HTTP Client**: Axios
+
+### Development Tools
+- **API Testing**: Bruno
+- **Version Control**: Git
+- **Containerization**: Docker
+- **AI Collaboration**: DeepSeek-R1
+
+## 🚀 Development Process
+
+### Human-AI Collaboration Workflow
+1. **Idea Generation**: Brainstormed app concepts that demonstrate RAG effectively
+2. **Technical Planning**: Created implementation roadmap with clear milestones
+3. **Pair Programming**:
+   - AI generated code for each component/ module.
+   - Human developer reviewed, tested, and integrated code
+4. **Problem Solving**:
+   - Debugged CORS issues together
+   - Fixed Qdrant database integration challenges
+   - Optimized RAG prompt engineering
+5. **Iterative Improvement**: Continuous refinement based on testing feedback
+
+### Key Collaboration Moments
+- AI provided detailed implementation plans for each component
+- Developer made architectural decisions and handled infrastructure
+- Together we debugged complex integration issues
+
+## 🧩 Challenges and Lessons Learned
+
+### Major Challenges
+
+1. **Qdrant Database Integration**:
+   - Version mismatch between client and server
+   - Complex data formatting requirements
+   - **Solution**: Standardized on Qdrant v1.8.0 and improved error logging
+
+2. **RAG Prompt Engineering**:
+   - Getting consistent JSON output from OpenAI
+   - Preventing hallucination beyond provided context
+   - **Solution**: Strict output formatting instructions and context limitation
+
+3. **CORS Configuration**:
+   - Initially blocked requests between frontend and backend
+   - **Solution**: Proper CORS setup in NestJS with environment-specific origins
+
+### Valuable Lessons
+- **AI Collaboration**: AI excels at generating boilerplate and suggesting solutions, but human oversight is crucial for system design and debugging
+- **Version Pinning**: Always specify exact versions for database systems
+- **Defensive Programming**: Implement robust validation at API boundaries
+- **Iterative Prompt Engineering**: Small prompt changes can dramatically improve output quality
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js v18+
+- Docker
+- OpenAI API key
+
+### Backend Setup
 ```bash
-$ npm install
+# Clone repository
+git clone https://github.com/markosthabit/logic-lens-backend.git
+cd logic-lens-backend
+
+# Install dependencies
+npm install
+
+# Create .env file
+echo "OPENAI_API_KEY=your_api_key_here" > .env
+
+# Start Qdrant database
+docker-compose up -d
+
+# Start backend server
+npm run start:dev
 ```
 
-## Compile and run the project
+### Frontend Setup
 
 ```bash
-# development
-$ npm run start
+# Clone repository
+git clone https://github.com/markosthabit/logic-lens-frontend.git
+cd logic-lens-frontend
 
-# watch mode
-$ npm run start:dev
+# Install dependencies
+npm install
 
-# production mode
-$ npm run start:prod
+# Start development server
+npm run dev
 ```
 
-## Run tests
+## 💻 Using Logic Lens
 
-```bash
-# unit tests
-$ npm run test
+1. Enter a statement in the text area:
+   ```
+   "If you don't support the new policy, you must not care about children's safety"
+   ```
+2. Click "Analyze Argument"
+3. View the results:
+   - Detected fallacy type (e.g., "False Dilemma")
+   - Explanation of why the statement contains this fallacy
+4. Try examples from the provided library
+5. Clear the input to analyze new statements
 
-# e2e tests
-$ npm run test:e2e
+## 🔮 Future Work
 
-# test coverage
-$ npm run test:cov
+### Core Improvements
+- **Multi-Fallacy Detection**: Handle sentences with multiple fallacies
+- **Argument Visualization**: Diagram showing how the fallacy distorts reasoning
+- **Contextual Analysis**: Understand arguments within larger discussions
+- **Reframing Suggestions**: Show how to rephrase arguments without fallacies
+
+### Technical Enhancements
+- **Monorepo Structure**: Consolidate frontend and backend using Turborepo
+- **Enhanced Error Handling**: User-friendly messages for specific error cases
+- **Rate Limiting**: Protect API from abuse
+
+
+### Educational Features
+- **Fallacy Encyclopedia**: Detailed information about each fallacy type
+- **Case Studies**: Real-world examples from politics, advertising, and media
+- **Discussion Guide**: Generate questions to challenge flawed arguments
+- **Learning Modules**: Interactive fallacy recognition exercises
+
+## 📂 Project Structure
+
+### Backend Repository
+```
+fallacy-analyzer-backend/
+├── src/
+│   ├── config/          # Configuration management
+│   ├── openai/          # OpenAI API service
+│   ├── qdrant/          # Vector database integration
+│   ├── fallacy/         # Core RAG functionality
+│   └── utils/           # Helper functions
+├── docker-compose.yml   # Qdrant configuration
+└── ...                  # Other backend files
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+### Frontend Repository
+```
+fallacy-analyzer-frontend/
+├── src/
+│   ├── components/      # UI components
+│   ├── hooks/           # Custom React hooks
+│   ├── services/        # API communication
+│   ├── types/           # TypeScript definitions
+│   └── ...              # App entry points
+└── ...                  # Vite configuration
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 🤝 Contributing
 
-## Resources
+We welcome contributions to make Logic Lens even better! Here's how you can help:
 
-Check out a few resources that may come in handy when working with NestJS:
+1. Report bugs and suggest features via Issues
+2. Submit Pull Requests for:
+   - New fallacy types
+   - UI improvements
+   - Performance optimizations
+3. Improve documentation
+4. Share the project with educators and critical thinking advocates
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+**First time contributing?** Look for issues labeled `good first issue`
 
-## Support
+## 🙏 Acknowledgements
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+This project was created through a unique human-AI collaboration:
 
-## Stay in touch
+- **Developer (me)**: Architecture, implementation, and debugging
+- **AI Assistant**: DeepSeek-R1 - Code generation, technical suggestions, and documentation
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## License
+---
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+**Logic Lens** - *Shining a light on flawed reasoning to promote clearer thinking for everyone*
+
+**Part of the Logic Lens Project**
+- Frontend Repository: github.com/yourusername/logic-lens-frontend
+- Backend Repository: github.com/yourusername/logic-lens-backend
